@@ -1,0 +1,11 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: knowledge_db
+      POSTGRES_USER: knowledge
+      POSTGRES_PASSWORD: knowledge_dev_password
+    ports: ["5432:5432"]
+    volumes: ["knowledge_data:/var/lib/postgresql/data"]
+volumes:
+  knowledge_data:
